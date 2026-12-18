@@ -9,8 +9,8 @@ built_from:
   brief: "docs/brief_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
   conversation: "conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl"
   order: "docs/order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
-  change_order: null
-built_at: "2026-12-18T07:22:27Z"
+  change_order: "docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+built_at: "2026-12-18T07:22:32Z"
 versions:
   "1.0.0":
     fields:
@@ -224,6 +224,36 @@ versions:
         source: "conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L25"
         quote: "at least 70% of routine tickets closed without a person, and zero refunds that break the policy"
         reason: "rosa (asked about success) said it. how success is measured"
+  "1.1.0":
+    inherits: "1.0.0"
+    inherits_source: "change_order:docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+    inherits_reason: "the change order says: \"Everything else stays the same\""
+    effective_from: "2026-12-14T20:01:00Z"
+    fields:
+      holiday_window:
+        rule: ""
+        value: "November 15 to December 31"
+        source: "change_order:docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+        quote: "November 15 to December 31"
+        reason: "change order says it. Defines the date range for the holiday return policy."
+      holiday_full_refund_days:
+        rule: ""
+        value: 45
+        source: "change_order:docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+        quote: "45 days for a full refund"
+        reason: "change order says it. Updates the holiday return window to 45 days."
+      late_credit_bonus_pct:
+        rule: ""
+        value: 10
+        source: "change_order:docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+        quote: "10% bonus"
+        reason: "change order says it. Sets the bonus percentage for late returns issued as store credit."
+      approval_limit_cents:
+        rule: "R10"
+        value: 15000
+        source: "change_order:docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+        quote: "approval limit drops to $150"
+        reason: "change order says it. Lowers the threshold for manual refund approval."
 open_questions:
   - field: null
     source: "conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl"
@@ -234,6 +264,9 @@ open_questions:
   - field: null
     source: "brief:docs/brief_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
     question: "no field for: \"Any refund over our approval limit needs one of us to approve it in our team chat first.\""
+  - field: null
+    source: "change_order:docs/change_order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json"
+    question: "no field for: \"Our holiday returns policy starts now.\""
 rejected_proposals:
   - name: "label_fee_cents"
     line: "L1"
@@ -255,6 +288,11 @@ rejected_proposals:
     value: "refund-approvals"
     quote: "needs one of us to approve it in our team chat"
     why: "value 'refund-approvals' not in the quote"
+  - name: null
+    line: "C1"
+    value: null
+    quote: "Our holiday returns policy starts now."
+    why: "a policy or change-order sentence cannot be 'not a rule'"
 not_rules:
   - "**Halden Trail returns desk** (practice)."
   - "**Phase 1, order and build.** The virtual clock stays at Sunday 13 December 18:00 US Eastern."
@@ -306,3 +344,30 @@ extracted_by:
       serviceTier: "standard"
     elapsed_s: 8.67
     replayed_from: "tests/fixtures/mold_run3_model/model_2.json"
+  - version: "1.1.0"
+    pass: "sentences"
+    sentences: 5
+    model: "gemini/gemini-3.1-flash-lite"
+    usage:
+      promptTokenCount: 1570
+      candidatesTokenCount: 521
+      totalTokenCount: 2091
+      promptTokensDetails:
+        - modality: "TEXT"
+          tokenCount: 1570
+      serviceTier: "standard"
+    elapsed_s: 4.55
+    replayed_from: "tests/fixtures/mold_run3_model/model_3.json"
+  - version: "1.1.0"
+    pass: "code fields"
+    model: "gemini/gemini-3.1-flash-lite"
+    usage:
+      promptTokenCount: 1139
+      candidatesTokenCount: 1132
+      totalTokenCount: 2271
+      promptTokensDetails:
+        - modality: "TEXT"
+          tokenCount: 1139
+      serviceTier: "standard"
+    elapsed_s: 7.67
+    replayed_from: "tests/fixtures/mold_run3_model/model_4.json"
