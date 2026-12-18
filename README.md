@@ -7,4 +7,4 @@ Built by the factory harness (harness commit 81c8139) from the logged discovery 
 - `engine/`: the deterministic decision engine (money in integer cents; no model decides an amount).
 - `tests/`: generated from the mold; run `python -m pytest -q tests`.
 
-Versions: 1.0.0. Issues: `.factory/issues.json` (published to GitHub issues with the same numbers).
+Versions: 1.0.0, 1.1.0. Issues: `.factory/issues.json` (published to GitHub issues with the same numbers).
