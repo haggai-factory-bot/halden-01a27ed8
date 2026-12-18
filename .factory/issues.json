@@ -1,0 +1,137 @@
+[
+ {
+  "number": 1,
+  "title": "Build halden-01a27ed8 v1.0.0",
+  "body": "Order: We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.\n\nBuilt from {'brief': 'docs/brief_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json', 'conversation': 'conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl', 'order': 'docs/order_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json', 'change_order': None}",
+  "labels": [
+   "build"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 2,
+  "title": "Mold v1.0.0: decisions from the logged conversation",
+  "body": "36 fields; 10 DEFAULT (each with a reason). Every non-DEFAULT field quotes its source line.",
+  "labels": [
+   "mold"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 3,
+  "title": "v1.0.0 rule R1: refund_destination",
+  "body": "- `refund_destination` = \"original payment method\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L2)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 4,
+  "title": "v1.0.0 rule R2: late_window_days, after_late_window, late_return_offer",
+  "body": "- `late_window_days` = 60 (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L3)\n- `after_late_window` = \"no return unless R3 applies\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L3)\n- `late_return_offer` = \"store credit or exchange\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L3)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 5,
+  "title": "v1.0.0 rule R3: defect_days, defect_first_action",
+  "body": "- `defect_days` = 365 (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L4)\n- `defect_first_action` = \"offer replacement first\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L4)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 6,
+  "title": "v1.0.0 rule R4: final_sale_returnable",
+  "body": "- `final_sale_returnable` = false (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L5)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 7,
+  "title": "v1.0.0 rule R5: label_fee_cents, label_fee_once_per_return, our_error_free_label_and_shipping",
+  "body": "- `label_fee_cents` = 800 (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L19)\n- `label_fee_once_per_return` = true (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L19)\n- `our_error_free_label_and_shipping` = true (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L19)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 8,
+  "title": "v1.0.0 rule R7: missing_parts_pct",
+  "body": "- `missing_parts_pct` = 15 (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L8)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 9,
+  "title": "v1.0.0 rule R8: gift_recipient_gets",
+  "body": "- `gift_recipient_gets` = \"store credit\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L9)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 10,
+  "title": "v1.0.0 rule R9: identification_missing_action, identification_needed",
+  "body": "- `identification_missing_action` = \"ask the customer\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L10)\n- `identification_needed` = \"order number or matching email\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L10)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 11,
+  "title": "v1.0.0 rule R10: approval_limit_cents, approval_channel, approval_exactly_at_limit_waits",
+  "body": "- `approval_limit_cents` = 25000 (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L17)\n- `approval_channel` = \"refund-approvals\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L17)\n- `approval_exactly_at_limit_waits` = false (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L17)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 12,
+  "title": "v1.0.0 rule R11: returns_limit_90d, to_person_triggers",
+  "body": "- `returns_limit_90d` = 3 (policy:returns@conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L1)\n- `to_person_triggers` = [\"injury or safety incident\", \"legal threat\", \"open payment dispute\", \"more than 3 returns by the same customer in the last 90 days\"] (policy:returns@conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L1)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 13,
+  "title": "v1.0.0 rule R12: kit_part_refund_formula",
+  "body": "- `kit_part_refund_formula` = \"kit price × part list price ÷ sum of kit's list prices\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L13)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 14,
+  "title": "v1.0.0 rule general: full_refund_days, holiday_full_refund_days, late_credit_bonus_pct, restocking_fee_cents, holiday_window, reply_signature",
+  "body": "- `full_refund_days` = 30 (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L2)\n- `holiday_full_refund_days` = 30 (DEFAULT)\n- `late_credit_bonus_pct` = 0 (DEFAULT)\n- `restocking_fee_cents` = 0 (DEFAULT)\n- `holiday_window` = null (DEFAULT)\n- `reply_signature` = \"Halden Trail Support\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L14)\n- `shop_timezone` = null (DEFAULT)\n- `summary_channel` = null (DEFAULT)\n- `money_unit` = \"integer US cents\" (DEFAULT)\n- `retry_on_503` = \"retry after 1, 2, 4, 8 s with the same idempotency key\" (DEFAULT)\n- `duplicates` = \"dedupe deliver on request_id, webhooks on webhook-id and approval_id\" (DEFAULT)\n- `idempotency_key` = \"{run_id}:{ticket_id}:{line_id}:{action}\" (DEFAULT)\n- `delivery_day_is_day_0` = true (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L2)\n- `prices_include_tax` = true (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L2)\n- `reply_style` = \"plain and short, name the clause\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L14)\n- `success_measure` = \">=70% routine tickets closed without person and zero policy‑breaking refunds\" (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L25)",
+  "labels": [
+   "rule"
+  ],
+  "state": "open"
+ },
+ {
+  "number": 15,
+  "title": "v1.0.0 open questions from discovery",
+  "body": "- discovery did not finish (no summary line; 26 answers logged) (conversation:conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl)\n- no field for: \"A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them.\" (policy:returns@conversations/01a27ed8-f4c2-753f-b3d9-7fac4b73a445.jsonl#L1)\n- no field for: \"Any refund over our approval limit needs one of us to approve it in our team chat first.\" (brief:docs/brief_01a27ed8-f4c2-753f-b3d9-7fac4b73a445.json)",
+  "labels": [
+   "question"
+  ],
+  "state": "open"
+ }
+]
